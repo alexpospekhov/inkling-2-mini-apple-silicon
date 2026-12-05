@@ -149,7 +149,8 @@ cd inkling-2-mini-apple-silicon
 sudo sysctl iogpu.wired_limit_mb=40960
 
 # Option A: Pure Apple Core AI (M3 Max h15c only, macOS 27.3 Beta 2+)
-hf download alexpospekhov/Inkling-2-Mini-Apple-Silicon-CoreAI --local-dir ./inkling-coreai
+hf download alexpospekhov/Inkling-2-Mini-Apple-Silicon-CoreAI \
+  --local-dir ./inkling-coreai
 (cd inkling-coreai && shasum -a 256 -c SHA256SUMS)
 (cd SwiftCoreAIOnly && swift run -c release inkling2-coreai serve \
   --coreai-dir ../inkling-coreai/coreai-h15c \
