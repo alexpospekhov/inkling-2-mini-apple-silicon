@@ -1,0 +1,10 @@
+# Python 3.12 isolated environment for Apple Core AI 1.0 GA exporters (macOS 27.3+ / Xcode 27.3+)
+# NOTE: Do NOT install the unrelated third-party PyPI `coreai-models` package.
+coreai-core==1.0.0
+coreai-torch==0.4.4
+coreai-opt==0.5.0
+coremltools==9.0
+torch>=2.10,<=2.14
+safetensors>=0.5.0
+numpy>=1.26,<3
+huggingface-hub>=0.30.0

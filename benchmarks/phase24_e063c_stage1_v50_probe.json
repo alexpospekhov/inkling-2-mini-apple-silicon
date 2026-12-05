@@ -1,0 +1,78 @@
+{
+  "experiment": "E-063c",
+  "v49_stage1": {
+    "p10_ms": 8.47,
+    "med_ms": 9.002,
+    "mean_ms": 9.175
+  },
+  "v50_stage1_lossless": {
+    "p10_ms": 9.324,
+    "med_ms": 9.936,
+    "mean_ms": 10.396
+  },
+  "v50_stage1_dynp85": {
+    "p10_ms": 9.926,
+    "med_ms": 10.863,
+    "mean_ms": 10.934
+  },
+  "speedup_lossless": 0.908,
+  "speedup_dynp85": 0.853,
+  "parity_lossless": {
+    "max_abs": 1.649658,
+    "snr_db": 25.33,
+    "cos": 0.99853382,
+    "non_finite": 0
+  },
+  "ops_v49_total": 5835,
+  "ops_v50_total": 1118,
+  "ops_v50_dist": [
+    {
+      "count": 386,
+      "name": "copy_with_constraints"
+    },
+    {
+      "name": "constant",
+      "count": 278
+    },
+    {
+      "count": 148,
+      "name": "copy_discarding_constraints"
+    },
+    {
+      "name": "metal4_kernel",
+      "count": 106
+    },
+    {
+      "count": 82,
+      "name": "reshape"
+    },
+    {
+      "count": 56,
+      "name": "slice"
+    },
+    {
+      "count": 17,
+      "name": "concat"
+    },
+    {
+      "count": 10,
+      "name": "cast"
+    },
+    {
+      "name": "broadcast_in_dims",
+      "count": 7
+    },
+    {
+      "count": 3,
+      "name": "mul"
+    },
+    {
+      "count": 3,
+      "name": "transpose"
+    },
+    {
+      "count": 2,
+      "name": "add"
+    }
+  ]
+}

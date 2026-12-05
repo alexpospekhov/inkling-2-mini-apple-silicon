@@ -1,0 +1,134 @@
+{
+  "experiment": "E-062a",
+  "timestamp": "2026-12-02T17:35:50+0200",
+  "env": {
+    "macos_version": "27.3",
+    "macos_build": "26C5056a",
+    "coreai_source_version": "3610005004000000",
+    "coreai_build_version": "98",
+    "mpsgraph_version": "7.3.8",
+    "wired_limit_mb": "40960",
+    "swap_start": "total = 3072.00M  used = 1902.31M  free = 1169.69M  (encrypted)"
+  },
+  "verify_tree_sec": 85.92,
+  "verify_tree": {
+    "branch_exact_argmax_of_6": 6,
+    "branch_max_abs": 0.020062923431396484,
+    "branch_min_cos": 0.9999997476262347,
+    "branch_non_finite": 0,
+    "linear_exact_argmax_of_6": 6,
+    "linear_max_abs": 0.023106098175048828,
+    "linear_min_cos": 0.9999987442003141,
+    "linear_non_finite": 0
+  },
+  "greedy_parity_64tok": {
+    "n_plain": 64,
+    "n_tree": 64,
+    "exact_match": true,
+    "first_diff_idx": null,
+    "plain_tok_s": 27.71,
+    "tree_tok_s": 48.17,
+    "tree_mean_acc": 3.267
+  },
+  "serve_nvme_startup_s": 102.67,
+  "health": {
+    "apc": true,
+    "apc_cached_tokens": 0,
+    "device_arch": "h15c",
+    "drafter": "DFlash2-TreeW6-Q4-HMMA",
+    "dspark": true,
+    "fast_tail_16": false,
+    "gpu_kv_commit": false,
+    "hybrid_ngram": true,
+    "kv_snapshots": true,
+    "last_timings": {},
+    "live": {
+      "elapsed_ms": 0,
+      "generated_tokens": 0,
+      "live_tok_s": 0,
+      "peak_tok_s": 0,
+      "phys_footprint_mb": 2575.6,
+      "prompt_tokens": 0,
+      "request_id": 0,
+      "state": "idle",
+      "ttft_ms": 0
+    },
+    "load_ms": 41593.1,
+    "long_context_mode": "auto",
+    "max_context_tokens": 524288,
+    "mid_chunk_drain": true,
+    "model": "inkling-2-mini",
+    "mtlio_snapshots": false,
+    "multimodal_apc": false,
+    "paged_kv_q8": false,
+    "phys_footprint_mb": 2575.6,
+    "prefill_chunk_len": 256,
+    "primary_verify_len": 6,
+    "requests_served": 0,
+    "runtime": "Pure-Swift-6.4-CoreAI-Turbo-V4.9-TreeW6-512K-DFlash2",
+    "stateless_external_kv": true,
+    "status": "ok",
+    "vision_ane": true,
+    "vision_backend": "neural_engine",
+    "xattn_cap_mid": 512,
+    "zero_drain_prefill": false,
+    "zero_mlx": true,
+    "zero_python": true
+  },
+  "vision_ane_smoke": {
+    "ok": true,
+    "ttft_ms": 1518.11,
+    "decode_tok_s": 67.14,
+    "vision_ms": null,
+    "preview": "CoreAI: 18.45 ms, 51.01 dB, PASS"
+  },
+  "mean_tok_s": 60.13,
+  "mean_acc": 2.898,
+  "domains": [
+    {
+      "domain": "math",
+      "tok_s": 66.83,
+      "acc": 3.364,
+      "gen_tok": 192,
+      "ttft_ms": 491.11,
+      "ram_mb": 2609.9,
+      "preview": "We want the sum of all positive integers ≤ 200 divisible by 3 or 5.\n\nUse inclusion-exclusi"
+    },
+    {
+      "domain": "swift_code",
+      "tok_s": 62.69,
+      "acc": 3.064,
+      "gen_tok": 192,
+      "ttft_ms": 484.94,
+      "ram_mb": 2624,
+      "preview": "Here's a Swift 6 `Sendable` ring buffer with fixed capacity, push, pop, and count:\n\n```swi"
+    },
+    {
+      "domain": "json",
+      "tok_s": 72.81,
+      "acc": 3.683,
+      "gen_tok": 192,
+      "ttft_ms": 798.1,
+      "ram_mb": 2610,
+      "preview": "[\n  {\"name\": \"M1\", \"gpu_cores\": 8, \"memory_bw_gbps\": 68.25, \"year\": 2020},\n  {\"name\": \"M1 "
+    },
+    {
+      "domain": "ru_prose",
+      "tok_s": 38.18,
+      "acc": 1.481,
+      "gen_tok": 192,
+      "ttft_ms": 661.18,
+      "ram_mb": 2665.8,
+      "preview": "Спекулятивное декодирование с деревьями токенов на Apple Silicon — это метод ускорения ген"
+    }
+  ],
+  "host_swap_mb": 2594.6,
+  "footprint": [
+    "inkling2-coreai [81160]: 64-bit    Footprint: 2666 MB (16384 bytes per page)",
+    "Dirty  (Swapped)      Clean  Reclaimable    (Wired)    Regions    Category",
+    "1934 MB    1150 MB        0 B       480 KB     765 MB        423    IOAccelerator (graphics)",
+    "784 KB        0 B        0 B          0 B     784 KB         17    IOAccelerator",
+    "phys_footprint: 2666 MB",
+    "phys_footprint_peak: 2670 MB"
+  ]
+}

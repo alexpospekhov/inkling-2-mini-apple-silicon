@@ -1,0 +1,21 @@
+{
+  "benchmark": "gsm8k",
+  "dataset_id": "openai/gsm8k",
+  "task_id": "gsm8k",
+  "timestamp_utc": "2026-11-29T16:17:20Z",
+  "hardware": "MacBook Pro (Mac15,9), Apple M3 Max, 40-core GPU, 48 GB Unified Memory",
+  "runtime": "Swift 6.4 Bare-Metal Metal 4 (NVFP4/MXFP8 verbatim + Q8 dense + DFlash 2 Tree lossless, top-8)",
+  "total": 1319,
+  "correct": 1261,
+  "errors": 0,
+  "accuracy_pct": 95.6,
+  "reasoning_effort": 0.25,
+  "max_tokens": 1024,
+  "decode_tok_s_p10": 66.4,
+  "decode_tok_s_median": 82.36,
+  "decode_tok_s_p90": 95.19,
+  "decode_tok_s_mean": 81.53,
+  "mean_completion_tokens": 322.0,
+  "total_wall_s": 5825.5,
+  "phys_footprint": "20 GB"
+}

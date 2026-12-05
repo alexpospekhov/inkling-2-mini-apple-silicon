@@ -1,0 +1,46 @@
+{
+  "experiment": "E-063d",
+  "v49_stage1_real": {
+    "p10_ms": 6.967,
+    "med_ms": 7.711,
+    "mean_ms": 7.716
+  },
+  "sweep": {
+    "dyn_p_1.00": {
+      "p10_ms": 7.278,
+      "med_ms": 8.139,
+      "mean_ms": 8.221,
+      "speedup": 0.957,
+      "max_abs": 0.0,
+      "snr_db": 359.05,
+      "cos": 1.0
+    },
+    "dyn_p_0.90": {
+      "p10_ms": 7.135,
+      "med_ms": 8.088,
+      "mean_ms": 8.172,
+      "speedup": 0.976,
+      "max_abs": 13.5,
+      "snr_db": 22.55,
+      "cos": 0.99792
+    },
+    "dyn_p_0.85": {
+      "p10_ms": 6.43,
+      "med_ms": 7.435,
+      "mean_ms": 7.635,
+      "speedup": 1.084,
+      "max_abs": 29.0,
+      "snr_db": 19.0,
+      "cos": 0.997131
+    },
+    "dyn_p_0.75": {
+      "p10_ms": 6.496,
+      "med_ms": 7.281,
+      "mean_ms": 7.269,
+      "speedup": 1.073,
+      "max_abs": 58.5,
+      "snr_db": 13.86,
+      "cos": 0.993338
+    }
+  }
+}

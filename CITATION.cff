@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Inkling-2-Mini for Apple Silicon: Pure Swift 6, mlx-swift, and Apple Core AI Runtimes"
+message: "If you use these runtimes, custom Metal kernels, or hardware measurements in your work, please cite this repository."
+type: software
+authors:
+  - given-names: Alex
+    family-names: Pospekhov
+repository-code: "https://github.com/alexpospekhov/inkling-2-mini-apple-silicon"
+url: "https://huggingface.co/collections/alexpospekhov/inkling-2-mini-for-apple-silicon-6b0c0d29294d30cac49efa8d"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-05"
+keywords:
+  - apple-silicon
+  - swift
+  - metal
+  - mlx
+  - coreai
+  - apple-neural-engine
+  - moe
+  - nvfp4
+  - mxfp8
+  - speculative-decoding
+  - long-context

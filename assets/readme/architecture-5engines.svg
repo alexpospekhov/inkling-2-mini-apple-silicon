@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="390" viewBox="0 0 1200 390"
+     role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Apple Silicon Five-Engine Placement Architecture</title>
+  <desc id="arch-desc">How Inkling-2-Mini partitions work across five Apple Silicon engines over 48 GB unified memory: Metal GPU, h15c Neural Engine, AMX, 8P-CPU MMU, and MTLIO DMA.</desc>
+
+  <rect width="1200" height="390" rx="20" fill="#0B0F17" stroke="#1F2937" stroke-width="2"/>
+
+  <text x="52" y="48" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" font-weight="700">Five-Engine Apple Silicon Partition (M2 Max through M3 Ultra)</text>
+  <text x="52" y="76" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17">Zero cross-engine decode splits. Each engine owns one non-contending domain over shared unified memory.</text>
+
+  <!-- 5 Engine Cards (width=206 each, gap=16, left=52) -->
+  <!-- 1. Metal GPU -->
+  <g transform="translate(52 104)">
+    <rect width="206" height="168" rx="14" fill="#10253A" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="18" y="34" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">METAL GPU</text>
+    <text x="18" y="66" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700">48 LLM Visits</text>
+    <text x="18" y="92" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">NVFP4 + MXFP8 MoE</text>
+    <text x="18" y="114" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">Quest KV8 + DFlash 2</text>
+    <text x="18" y="148" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">361-376 GB/s bus</text>
+  </g>
+
+  <!-- 2. h15c ANE -->
+  <g transform="translate(274 104)">
+    <rect width="206" height="168" rx="14" fill="#1E1438" stroke="#A78BFA" stroke-width="1.6"/>
+    <text x="18" y="34" fill="#A78BFA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">NEURAL ENGINE</text>
+    <text x="18" y="66" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700">318M ViT Vision</text>
+    <text x="18" y="92" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">BC1S LUT8 K-Means</text>
+    <text x="18" y="114" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">100% ANE · 0 MB GPU</text>
+    <text x="18" y="148" fill="#C4B5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">18.5 ms (3.6x GPU)</text>
+  </g>
+
+  <!-- 3. 8P CPU MMU -->
+  <g transform="translate(496 104)">
+    <rect width="206" height="168" rx="14" fill="#0B2A26" stroke="#34D399" stroke-width="1.6"/>
+    <text x="18" y="34" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">8P-CPU MMU</text>
+    <text x="18" y="66" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700">512K KV Commit</text>
+    <text x="18" y="92" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">16 KB demand faults</text>
+    <text x="18" y="114" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">UTF-8 + 512K NGram</text>
+    <text x="18" y="148" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">12.3 ms (59x GPU)</text>
+  </g>
+
+  <!-- 4. MTLIO DMA -->
+  <g transform="translate(718 104)">
+    <rect width="206" height="168" rx="14" fill="#2A1E0A" stroke="#FBBF24" stroke-width="1.6"/>
+    <text x="18" y="34" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">MTLIO DMA</text>
+    <text x="18" y="66" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700">SSD Snapshots</text>
+    <text x="18" y="92" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">Direct to MTLBuffer</text>
+    <text x="18" y="114" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">0 CPU threads · -2.6G</text>
+    <text x="18" y="148" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">0.47 s (5.96 GB/s)</text>
+  </g>
+
+  <!-- 5. AMX / Accelerate -->
+  <g transform="translate(940 104)">
+    <rect width="208" height="168" rx="14" fill="#172033" stroke="#64748B" stroke-width="1.6"/>
+    <text x="18" y="34" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">AMX / ACCELERATE</text>
+    <text x="18" y="66" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700">Vision Patch Stem</text>
+    <text x="18" y="92" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">FP32 matrix stem</text>
+    <text x="18" y="114" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16">0.45 ms vs 1.80 GPU</text>
+    <text x="18" y="148" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">4.00x vs GPU</text>
+  </g>
+
+  <!-- Shared Unified Memory Bus Bar -->
+  <g transform="translate(52 296)">
+    <rect width="1096" height="62" rx="12" fill="#111827" stroke="#334155" stroke-width="1.6"/>
+    <text x="24" y="38" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">UNIFIED MEMORY (48 GB UMA · 400 GB/s)</text>
+    <text x="1072" y="38" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">Zero-Copy MTLBuffer · 0 B Swap up to 768K</text>
+  </g>
+</svg>

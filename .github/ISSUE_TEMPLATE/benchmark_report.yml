@@ -1,0 +1,51 @@
+name: Apple Silicon Benchmark Report
+description: Share measured throughput, memory footprint, and thermal behavior on your M2 / M3 / M4 / M5 Mac.
+title: "[Bench] <Chip / RAM>: <tok/s> @ <context>"
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report observed local numbers only. Run `sysctl -n hw.model` and `sw_vers` to fill in the hardware fields.
+  - type: input
+    id: hardware
+    attributes:
+      label: Mac Model, Chip, and Unified Memory
+      placeholder: "e.g., Mac16,5 — M4 Max 40 GPU, 64 GB UMA"
+    validations:
+      required: true
+  - type: input
+    id: os_swift
+    attributes:
+      label: macOS & Swift / Xcode Version
+      placeholder: "e.g., macOS 26.2 / Swift 6.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime Tested
+      options:
+        - SwiftRuntime (Swift 6 + mlx-swift, universal macOS 15+)
+        - SwiftCoreAIOnly (Pure Apple Core AI Tree-W6, macOS 27.3+)
+        - SwiftCoreAIOnly (Pure Apple Core AI + Virtual-Quest 44K-256K)
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Measured Results
+      description: Paste exact CLI output, prefill tok/s, decode tok/s, and `footprint --wired --swapped` (phys_footprint + Swapped).
+      placeholder: |
+        - Context: 128K / 512K / short
+        - Draft mode: DFlash 2 W=6 / DSpark b=2 / Plain b=1
+        - Prefill: ___ tok/s
+        - Decode: ___ tok/s
+        - phys_footprint: ___ GB (Swapped: ___ B)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Issues, Thermal Throttling, or Observations
+      placeholder: Optional notes on needle recall, ANE vision timing, or build warnings.

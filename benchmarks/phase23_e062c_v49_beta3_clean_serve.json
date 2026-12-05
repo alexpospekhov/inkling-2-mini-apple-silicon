@@ -1,0 +1,55 @@
+{
+  "experiment": "E-062c",
+  "timestamp": "2026-12-02T17:40:47+0200",
+  "macos_build": "26C5056a",
+  "startup_s": 82.25,
+  "load_ms": 25362.8,
+  "mean_tok_s": 66.42,
+  "mean_acc": 2.898,
+  "domains": [
+    {
+      "domain": "math",
+      "tok_s": 71.05,
+      "acc": 3.364,
+      "rounds": 44,
+      "gen_tok": 192,
+      "ttft_ms": 429.97,
+      "ram_mb": 2520.6
+    },
+    {
+      "domain": "swift_code",
+      "tok_s": 70.74,
+      "acc": 3.064,
+      "rounds": 47,
+      "gen_tok": 192,
+      "ttft_ms": 430.62,
+      "ram_mb": 2482
+    },
+    {
+      "domain": "json",
+      "tok_s": 80.67,
+      "acc": 3.683,
+      "rounds": 41,
+      "gen_tok": 192,
+      "ttft_ms": 701.26,
+      "ram_mb": 2482.5
+    },
+    {
+      "domain": "ru_prose",
+      "tok_s": 43.22,
+      "acc": 1.481,
+      "rounds": 77,
+      "gen_tok": 192,
+      "ttft_ms": 611.88,
+      "ram_mb": 2482.4
+    }
+  ],
+  "footprint": [
+    "inkling2-coreai [21646]: 64-bit    Footprint: 2482 MB (16384 bytes per page)",
+    "Dirty  (Swapped)      Clean  Reclaimable    (Wired)    Regions    Category",
+    "1931 MB    1147 MB        0 B       240 KB     764 MB        384    IOAccelerator (graphics)",
+    "736 KB        0 B        0 B          0 B     736 KB         16    IOAccelerator",
+    "phys_footprint: 2482 MB",
+    "phys_footprint_peak: 2524 MB"
+  ]
+}

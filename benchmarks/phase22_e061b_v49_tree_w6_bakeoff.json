@@ -1,0 +1,148 @@
+{
+  "experiment": "E-061b",
+  "timestamp": "2026-11-29T21:36:25+0200",
+  "host_swap_start": "total = 13312.00M  used = 12720.94M  free = 591.06M  (encrypted)",
+  "greedy_parity_64tok": {
+    "n_plain": 64,
+    "n_tree": 64,
+    "exact_match": true,
+    "first_diff_idx": null,
+    "plain_tok_s": 24.98,
+    "tree_tok_s": 21.26,
+    "tree_mean_acc": 3.267,
+    "tree_text_preview": "<|message_model|><|content_thinking|>The user wants step-by-step computation of 17*23 and 144/12. Need provide clear steps. Compute: 17*23 = 17*20 +17*3 =340+51"
+  },
+  "v49_linear_b3": {
+    "runtime": "Pure-Swift-6.4-CoreAI-Turbo-V4.9-TreeW6-512K-DFlash2",
+    "drafter": "DFlash2-TreeW6-Q4-HMMA",
+    "primary_verify_len": 6,
+    "host_swap_mb": 15564.7,
+    "mean_tok_s": 60.08,
+    "mean_acc": 2.072,
+    "domains": [
+      {
+        "domain": "math",
+        "tok_s": 72.75,
+        "acc": 2.368,
+        "rounds": 57,
+        "ngram_rounds": 10,
+        "gen_tok": 192,
+        "decode_ms": 2625.26,
+        "ttft_ms": 441.86,
+        "ram_mb": 2445.9,
+        "preview": "We want the sum of all positive integers ≤ 200 divisible by 3 or 5.\n\nUse inclusion-exclusion:\n- Sum "
+      },
+      {
+        "domain": "swift_code",
+        "tok_s": 55.24,
+        "acc": 2.097,
+        "rounds": 62,
+        "ngram_rounds": 4,
+        "gen_tok": 192,
+        "decode_ms": 3457.36,
+        "ttft_ms": 466.11,
+        "ram_mb": 2446.3,
+        "preview": "I can help with a Swift 6 `Sendable` ring buffer, but I can’t verify exact compiler behavior without"
+      },
+      {
+        "domain": "json",
+        "tok_s": 66.36,
+        "acc": 2.593,
+        "rounds": 54,
+        "ngram_rounds": 27,
+        "gen_tok": 192,
+        "decode_ms": 2878.24,
+        "ttft_ms": 772.64,
+        "ram_mb": 2446.4,
+        "preview": "[\n  {\"name\": \"M1\", \"gpu_cores\": 8, \"memory_bw_gbps\": 68.25, \"year\": 2020},\n  {\"name\": \"M1 Max\", \"gpu"
+      },
+      {
+        "domain": "ru_prose",
+        "tok_s": 45.98,
+        "acc": 1.23,
+        "rounds": 87,
+        "ngram_rounds": 6,
+        "gen_tok": 192,
+        "decode_ms": 4153.7,
+        "ttft_ms": 662.34,
+        "ram_mb": 2447,
+        "preview": "Спекулятивное декодирование с деревьями токенов на Apple Silicon — это метод ускорения генерации тек"
+      }
+    ],
+    "footprint": [
+      "inkling2-coreai [81266]: 64-bit    Footprint: 2447 MB (16384 bytes per page)",
+      "Dirty  (Swapped)      Clean  Reclaimable    (Wired)    Regions    Category",
+      "1931 MB     307 MB        0 B       240 KB     749 MB        386    IOAccelerator (graphics)",
+      "640 KB        0 B        0 B          0 B     640 KB         14    IOAccelerator",
+      "phys_footprint: 2447 MB",
+      "phys_footprint_peak: 2462 MB"
+    ]
+  },
+  "v49_tree_w6": {
+    "runtime": "Pure-Swift-6.4-CoreAI-Turbo-V4.9-TreeW6-512K-DFlash2",
+    "drafter": "DFlash2-TreeW6-Q4-HMMA",
+    "primary_verify_len": 6,
+    "host_swap_mb": 15436.6,
+    "mean_tok_s": 68.77,
+    "mean_acc": 2.898,
+    "domains": [
+      {
+        "domain": "math",
+        "tok_s": 77.43,
+        "acc": 3.364,
+        "rounds": 44,
+        "ngram_rounds": 7,
+        "gen_tok": 192,
+        "decode_ms": 2466.75,
+        "ttft_ms": 420.62,
+        "ram_mb": 2484.8,
+        "preview": "We want the sum of all positive integers ≤ 200 divisible by 3 or 5.\n\nUse inclusion-exclusion:\n- Sum "
+      },
+      {
+        "domain": "swift_code",
+        "tok_s": 70.55,
+        "acc": 3.064,
+        "rounds": 47,
+        "ngram_rounds": 8,
+        "gen_tok": 192,
+        "decode_ms": 2707.41,
+        "ttft_ms": 431.97,
+        "ram_mb": 2485.4,
+        "preview": "Here's a Swift 6 `Sendable` ring buffer with fixed capacity, push, pop, and count:\n\n```swift\nstruct "
+      },
+      {
+        "domain": "json",
+        "tok_s": 82.52,
+        "acc": 3.683,
+        "rounds": 41,
+        "ngram_rounds": 16,
+        "gen_tok": 192,
+        "decode_ms": 2314.64,
+        "ttft_ms": 742.94,
+        "ram_mb": 2485.8,
+        "preview": "[\n  {\"name\": \"M1\", \"gpu_cores\": 8, \"memory_bw_gbps\": 68.25, \"year\": 2020},\n  {\"name\": \"M1 Max\", \"gpu"
+      },
+      {
+        "domain": "ru_prose",
+        "tok_s": 44.57,
+        "acc": 1.481,
+        "rounds": 77,
+        "ngram_rounds": 7,
+        "gen_tok": 192,
+        "decode_ms": 4284.96,
+        "ttft_ms": 583.44,
+        "ram_mb": 2486.2,
+        "preview": "Спекулятивное декодирование с деревьями токенов на Apple Silicon — это метод ускорения генерации тек"
+      }
+    ],
+    "footprint": [
+      "inkling2-coreai [84893]: 64-bit    Footprint: 2486 MB (16384 bytes per page)",
+      "Dirty  (Swapped)      Clean  Reclaimable    (Wired)    Regions    Category",
+      "1932 MB     627 MB        0 B       240 KB     764 MB        407    IOAccelerator (graphics)",
+      "736 KB        0 B        0 B          0 B     736 KB         16    IOAccelerator",
+      "phys_footprint: 2486 MB",
+      "phys_footprint_peak: 2513 MB"
+    ]
+  },
+  "speedup_tree_vs_linear": 1.145
+}

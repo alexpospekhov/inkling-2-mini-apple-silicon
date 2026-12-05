@@ -1,0 +1,68 @@
+{
+  "experiment": "E-063e",
+  "timestamp": "2026-12-02T18:35:55+0200",
+  "startup_s": 67.51,
+  "load_ms": 26083.7,
+  "greedy_parity_64tok": {
+    "n_plain": 64,
+    "n_tree": 64,
+    "exact_match": true,
+    "first_diff_idx": null
+  },
+  "mean_tok_s": 62.88,
+  "mean_acc": 2.898,
+  "domains": [
+    {
+      "domain": "math",
+      "tok_s": 71.79,
+      "acc": 3.364,
+      "rounds": 44,
+      "verify_ms": 2289.52,
+      "draft_ms": 364.32,
+      "commit_ms": 10.71,
+      "decode_ms": 2660.56,
+      "ttft_ms": 462.63
+    },
+    {
+      "domain": "swift_code",
+      "tok_s": 64.73,
+      "acc": 3.064,
+      "rounds": 47,
+      "verify_ms": 2540.56,
+      "draft_ms": 403.8,
+      "commit_ms": 11.51,
+      "decode_ms": 2950.84,
+      "ttft_ms": 548.15
+    },
+    {
+      "domain": "json",
+      "tok_s": 74.34,
+      "acc": 3.683,
+      "rounds": 41,
+      "verify_ms": 2276.81,
+      "draft_ms": 287.1,
+      "commit_ms": 10.03,
+      "decode_ms": 2569.31,
+      "ttft_ms": 762.06
+    },
+    {
+      "domain": "ru_prose",
+      "tok_s": 40.67,
+      "acc": 1.481,
+      "rounds": 77,
+      "verify_ms": 4011.4,
+      "draft_ms": 676.85,
+      "commit_ms": 16.63,
+      "decode_ms": 4696.39,
+      "ttft_ms": 628.33
+    }
+  ],
+  "footprint": [
+    "inkling2-coreai [15933]: 64-bit    Footprint: 2494 MB (16384 bytes per page)",
+    "Dirty  (Swapped)      Clean  Reclaimable    (Wired)    Regions    Category",
+    "1931 MB    1154 MB        0 B          0 B     764 MB        386    IOAccelerator (graphics)",
+    "736 KB        0 B        0 B          0 B     736 KB         16    IOAccelerator",
+    "phys_footprint: 2494 MB",
+    "phys_footprint_peak: 2538 MB"
+  ]
+}

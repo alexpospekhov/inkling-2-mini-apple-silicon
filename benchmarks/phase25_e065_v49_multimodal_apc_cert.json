@@ -1,0 +1,50 @@
+{
+  "experiment": "E-065",
+  "turns": [
+    {
+      "turn": 1,
+      "kind": "text_warm",
+      "prompt_tokens": 1585,
+      "apc": 0,
+      "vision_ane_ms": 0,
+      "ttft_ms": 3001.46,
+      "decode_tok_s": 82.21,
+      "text": "Ready to inspect Apple Silicon charts.",
+      "phys_footprint_mb": 3020.0,
+      "ioaccel_dirty_mb": 1932.0,
+      "ioaccel_swapped_mb": 31.0
+    },
+    {
+      "turn": 2,
+      "kind": "image_first",
+      "prompt_tokens": 1880,
+      "apc": 1585,
+      "vision_ane_ms": 177.44,
+      "ttft_ms": 1134.23,
+      "decode_tok_s": 36.15,
+      "text": "- Short-context decode throughput peaks at 128.5 tok/s (Core v4 6E, 128k ctx), with Sonnet 4.5 at 70.9 tok/s and Opus 4.6 at 89.0 tok/s.\n- 768k long-context needle-in-haystack accuracy reaches 653.9% (Q08 Qwen 2.5-Pro/Fl",
+      "phys_footprint_mb": 3269.0,
+      "ioaccel_dirty_mb": 1934.0,
+      "ioaccel_swapped_mb": 33.0
+    },
+    {
+      "turn": 3,
+      "kind": "image_followup_apc",
+      "prompt_tokens": 2076,
+      "apc": 1880,
+      "vision_ane_ms": 0,
+      "ttft_ms": 1775.69,
+      "decode_tok_s": 86.07,
+      "text": "{\"max_context\":\"768k\",\"swap\":\"38 GB\",\"top_decode_tok_s\":128.5}",
+      "phys_footprint_mb": 3403.0,
+      "ioaccel_dirty_mb": 1934.0,
+      "ioaccel_swapped_mb": 33.0
+    }
+  ],
+  "health": {
+    "multimodal_apc": true,
+    "vision_backend": "coreml_ane_fallback_179282606",
+    "load_ms": 46593.4,
+    "phys_footprint_mb": 2704.7
+  }
+}

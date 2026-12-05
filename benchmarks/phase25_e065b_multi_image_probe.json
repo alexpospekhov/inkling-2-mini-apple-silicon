@@ -1,0 +1,38 @@
+{
+  "experiment": "E-065b",
+  "turns": [
+    {
+      "turn": 1,
+      "images": 1,
+      "prompt_tokens": 172,
+      "apc": 0,
+      "vision_ane_ms": 181.19,
+      "ttft_ms": 1654.93,
+      "decode_tok_s": 52.55,
+      "ram_mb": 2714.9,
+      "text": "A classic red convertible sports car is parked on a paved terrace beside a scenic lake. In the background, lush mountains rise across the water under a partly cloudy sky, with a white umbrella and chairs visible nearby."
+    },
+    {
+      "turn": 2,
+      "images": 2,
+      "prompt_tokens": 504,
+      "apc": 172,
+      "vision_ane_ms": 146.24,
+      "ttft_ms": 1452.68,
+      "decode_tok_s": 41.69,
+      "ram_mb": 2877.8,
+      "text": "Image 1 shows a vintage red convertible parked by a lakeside mountain backdrop, while image 2 is a dark-themed technical dashboard of benchmark charts comparing Apple M3 Max and 2-v0 silicon measurements. The first is a stylized lifestyle/automotive photo; the second is a data-heavy performance report."
+    },
+    {
+      "turn": 3,
+      "images": 2,
+      "prompt_tokens": 597,
+      "apc": 504,
+      "vision_ane_ms": 0,
+      "ttft_ms": 886.19,
+      "decode_tok_s": 59.68,
+      "ram_mb": 2982.1,
+      "text": "{\"image1_subject\":\"classic red convertible sports car by a lake\",\"image2_subject\":\"benchmark charts comparing Apple M3 Max and 2-v0 silicon measurements\"}"
+    }
+  ]
+}

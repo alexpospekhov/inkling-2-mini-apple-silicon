@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+.swiftpm/
+*.xcuserstate
+__pycache__/
+*.pyc
+.venv*/
+*.safetensors
+*.aimodel
+*.aimodelc
+*.mlmodelc
+*.mlpackage
+*.trace
+*.bin
+*.npy
+*.tmp
+weights-*/

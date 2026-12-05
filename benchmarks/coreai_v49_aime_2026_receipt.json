@@ -1,0 +1,31 @@
+{
+  "benchmark": "aime_2026",
+  "timestamp_utc": "2026-12-05T13:25:57Z",
+  "total": 30,
+  "correct": 25,
+  "errors": 0,
+  "accuracy_pct": 83.33,
+  "median_decode_tok_s": 63.42,
+  "mean_decode_tok_s": 62.62,
+  "mean_completion_tokens": 7918.2,
+  "total_wall_s": 3973.6,
+  "footprint": {
+    "pid": 8602,
+    "phys_footprint": "2935 MB",
+    "swapped": ""
+  },
+  "dataset_id": "MathArena/aime_2026",
+  "task_id": "MathArena/aime_2026",
+  "reasoning_effort": 0.85,
+  "max_tokens": 16384,
+  "runtime": "Pure-Swift-6.4-CoreAI-Turbo-V4.9-TreeW6-512K-DFlash2",
+  "os_coreai": "macOS 27.3b3 (26C5056a) / CoreAI 3610.5.4",
+  "p10_decode_tok_s": 51.94,
+  "p90_decode_tok_s": 74.12,
+  "max_decode_tok_s": 80.05,
+  "total_completion_tokens": 237546,
+  "phys_footprint_final_mb": 2751,
+  "phys_footprint_peak_mb": 3219,
+  "ioaccelerator_dirty_mb": 1931,
+  "kernel_iogpu_oom_faults": 0
+}

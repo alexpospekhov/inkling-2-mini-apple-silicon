@@ -1,0 +1,45 @@
+{
+  "experiment": "E-059",
+  "law": "Law #27 — Zero-RoPE Clipped-RelBias Virtual-Quest Cure for CoreAI IOGPU Law #17",
+  "timestamp_utc": "2026-11-29T17:55:32Z",
+  "hardware": "MacBook Pro (Mac15,9), Apple M3 Max, 40-core GPU, 48 GB Unified Memory",
+  "runtime": "Pure Swift 6.4 CoreAI.framework 3610.5.3 (V4.8 unmodified 16K .h15c.aimodelc + 27.1 MB quest_qproj_q8.bin, 0 MLX, 0 Python)",
+  "runs": [
+    {
+      "label": "44K (2.7x physical V4.8)",
+      "prompt_tokens": 44161,
+      "needle_depth": 0.50,
+      "needle_verbatim_pass": true,
+      "prefill_tok_s": 393.85,
+      "decode_tok_s": 55.26,
+      "quest_refresh_ms": 32.55,
+      "ioaccel_dirty_mb": 2044,
+      "phys_footprint_mb": 3619,
+      "phys_footprint_peak_mb": 3979
+    },
+    {
+      "label": "128K (8.0x physical V4.8)",
+      "prompt_tokens": 130871,
+      "needle_depth": 0.50,
+      "needle_verbatim_pass": true,
+      "prefill_tok_s": 315.51,
+      "decode_tok_s": 44.28,
+      "quest_refresh_ms": 53.37,
+      "ioaccel_dirty_mb": 2042,
+      "phys_footprint_mb": 5479,
+      "phys_footprint_peak_mb": 5922
+    },
+    {
+      "label": "256K (16.0x physical V4.8)",
+      "prompt_tokens": 261661,
+      "needle_depth": 0.50,
+      "needle_verbatim_pass": true,
+      "prefill_tok_s": 349.46,
+      "decode_tok_s": 22.15,
+      "quest_refresh_ms": 266.76,
+      "ioaccel_dirty_mb": 2045,
+      "phys_footprint_mb": 8317,
+      "phys_footprint_peak_mb": 8555
+    }
+  ]
+}

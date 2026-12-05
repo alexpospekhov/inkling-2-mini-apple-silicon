@@ -1,0 +1,108 @@
+{
+  "experiment": "E-062b",
+  "timestamp": "2026-12-02T17:38:27+0200",
+  "mlx_version": "0.32.5",
+  "mlx_vlm_version": "0.8.2",
+  "macos_build": "26C5056a",
+  "model_path": "./models/thinkingmachines/Inkling-2-Mini",
+  "model_load_s": 7.07,
+  "plain": {
+    "mode": "plain",
+    "mean_tok_s": 21.82,
+    "peak_mlx_gb": 21.662,
+    "active_mlx_gb": 21.381,
+    "swap": "total = 7168.00M  used = 6363.06M  free = 804.94M  (encrypted)",
+    "footprint": [
+      "Python [17901]: 64-bit    Footprint: 21 GB (16384 bytes per page)",
+      "Dirty  (Swapped)      Clean  Reclaimable    (Wired)    Regions    Category",
+      "20 GB      32 KB        0 B       256 KB      20 GB       1254    IOAccelerator (graphics)",
+      "544 KB        0 B        0 B          0 B     544 KB         12    IOAccelerator",
+      "phys_footprint: 21 GB",
+      "phys_footprint_peak: 23 GB"
+    ],
+    "domains": [
+      {
+        "domain": "math",
+        "gen_tok": 192,
+        "tok_s": 21.36,
+        "prompt_tps": 64.96,
+        "wall_s": 9.631,
+        "preview": "<|message_model|><|content_thinking|>We need answer math. Need compute sum of all positive integers "
+      },
+      {
+        "domain": "swift_code",
+        "gen_tok": 192,
+        "tok_s": 21.6,
+        "prompt_tps": 128.88,
+        "wall_s": 9.225,
+        "preview": "<|message_model|><|content_thinking|>The user asks for a Swift 6 Sendable ring buffer struct with fi"
+      },
+      {
+        "domain": "json",
+        "gen_tok": 192,
+        "tok_s": 22.05,
+        "prompt_tps": 171.76,
+        "wall_s": 9.14,
+        "preview": "<|message_model|><|content_thinking|>The user wants ONLY a JSON array of 8 Apple Silicon chips with "
+      },
+      {
+        "domain": "ru_prose",
+        "gen_tok": 192,
+        "tok_s": 22.26,
+        "prompt_tps": 156.02,
+        "wall_s": 9.042,
+        "preview": "<|message_model|><|content_thinking|>The user asks in Russian: explain in 5 points in detail how spe"
+      }
+    ]
+  },
+  "dspark": {
+    "mode": "dspark_dflash",
+    "mean_tok_s": 31.5,
+    "peak_mlx_gb": 22.413,
+    "active_mlx_gb": 22.118,
+    "swap": "total = 7168.00M  used = 6363.06M  free = 804.94M  (encrypted)",
+    "footprint": [
+      "Python [17901]: 64-bit    Footprint: 21 GB (16384 bytes per page)",
+      "Dirty  (Swapped)      Clean  Reclaimable    (Wired)    Regions    Category",
+      "21 GB        0 B        0 B       464 KB      21 GB       1254    IOAccelerator (graphics)",
+      "640 KB        0 B        0 B          0 B     640 KB         14    IOAccelerator",
+      "phys_footprint: 21 GB",
+      "phys_footprint_peak: 23 GB"
+    ],
+    "domains": [
+      {
+        "domain": "math",
+        "gen_tok": 192,
+        "tok_s": 41.81,
+        "prompt_tps": 140.96,
+        "wall_s": 4.891,
+        "preview": "<|message_model|><|content_thinking|>We need answer math. Need compute sum of all positive integers "
+      },
+      {
+        "domain": "swift_code",
+        "gen_tok": 192,
+        "tok_s": 29.6,
+        "prompt_tps": 147.77,
+        "wall_s": 6.778,
+        "preview": "<|message_model|><|content_thinking|>The user asks for a Swift 6 Sendable ring buffer struct with fi"
+      },
+      {
+        "domain": "json",
+        "gen_tok": 192,
+        "tok_s": 31.15,
+        "prompt_tps": 261.66,
+        "wall_s": 6.452,
+        "preview": "<|message_model|><|content_thinking|>The user wants ONLY a JSON array of 8 Apple Silicon chips with "
+      },
+      {
+        "domain": "ru_prose",
+        "gen_tok": 192,
+        "tok_s": 23.42,
+        "prompt_tps": 170.91,
+        "wall_s": 8.574,
+        "preview": "<|message_model|><|content_thinking|>The user asks in Russian for a detailed explanation in 5 points"
+      }
+    ],
+    "draft_load_s": 0.2
+  }
+}

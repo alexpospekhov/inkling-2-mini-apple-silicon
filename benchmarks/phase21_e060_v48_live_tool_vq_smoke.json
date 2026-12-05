@@ -1,0 +1,236 @@
+{
+  "health": {
+    "apc": true,
+    "apc_cached_tokens": 0,
+    "device_arch": "h15c",
+    "drafter": "DFlash2-Q4-HMMA-SWA2048",
+    "dspark": true,
+    "fast_tail_16": false,
+    "gpu_kv_commit": false,
+    "hybrid_ngram": true,
+    "kv_snapshots": true,
+    "last_timings": {},
+    "live": {
+      "elapsed_ms": 0,
+      "generated_tokens": 0,
+      "live_tok_s": 0,
+      "peak_tok_s": 0,
+      "phys_footprint_mb": 2544,
+      "prompt_tokens": 0,
+      "request_id": 0,
+      "state": "idle",
+      "ttft_ms": 0
+    },
+    "load_ms": 10016.6,
+    "long_context_mode": "auto",
+    "max_context_tokens": 524288,
+    "mid_chunk_drain": true,
+    "model": "inkling-2-mini",
+    "mtlio_snapshots": false,
+    "multimodal_apc": false,
+    "paged_kv_q8": false,
+    "phys_footprint_mb": 2544,
+    "prefill_chunk_len": 256,
+    "primary_verify_len": 4,
+    "requests_served": 0,
+    "runtime": "Pure-Swift-6.4-CoreAI-Turbo-V4.8-512K-DFlash2",
+    "stateless_external_kv": true,
+    "status": "ok",
+    "vision_ane": false,
+    "vision_backend": "disabled",
+    "xattn_cap_mid": 512,
+    "zero_drain_prefill": false,
+    "zero_mlx": true,
+    "zero_python": true
+  },
+  "probes": {
+    "probe1_ru_qa": {
+      "finish_reason": "stop",
+      "content": "1. Единая память позволяет CPU и GPU использовать одно и то же физическое пространство, что устраняет необходимость копировать данные между ними и ускоряет обработку.\n2. Это снижает задержки и энергопотребление при работе с большими моделями, так как данные не нужно перемещать между отдельными чипами.\n3. Благодаря общей памяти локальные LLM могут загружать и обрабатывать большие наборы параметров без ограничений по объёму видеопамяти, характерных для традиционных GPU.",
+      "timings": {
+        "apc_cached_tokens": 0,
+        "completion_tokens": 118,
+        "decode_ms": 7203.44,
+        "decode_tok_s": 16.24,
+        "effective_reasoning_effort": 0,
+        "long_context_mode": "auto",
+        "mean_accepted_drafts": 0.788,
+        "mean_draft_depth": 3,
+        "ngram_rounds": 0,
+        "phys_footprint_mb": 2589.8,
+        "prefill_ms": 1197.65,
+        "prefill_tok_s": 42.58,
+        "prompt_tokens": 51,
+        "request_id": 1,
+        "spec_rounds": 66,
+        "ttft_ms": 1197.72,
+        "vision_ane_ms": 0
+      }
+    },
+    "probe2_tool_calling": {
+      "turn1_finish_reason": "tool_calls",
+      "turn1_tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"include_gpu_freq\":true}",
+            "name": "get_mac_thermal_state"
+          },
+          "id": "call_E356503F",
+          "type": "function"
+        },
+        {
+          "function": {
+            "arguments": "{\"bytes_per_token\":16384,\"context_tokens\":262144}",
+            "name": "compute_kv_memory_mb"
+          },
+          "id": "call_E0A64072",
+          "type": "function"
+        }
+      ],
+      "turn1_reasoning": "The user wants me to check current Mac thermal state including GPU frequency and compute KV cache memory. I can call both tools in parallel.",
+      "turn1_timings": {
+        "apc_cached_tokens": 0,
+        "completion_tokens": 123,
+        "decode_ms": 4402.16,
+        "decode_tok_s": 27.71,
+        "effective_reasoning_effort": 0.25,
+        "long_context_mode": "auto",
+        "mean_accepted_drafts": 2.324,
+        "mean_draft_depth": 3,
+        "ngram_rounds": 17,
+        "phys_footprint_mb": 2743.4,
+        "prefill_ms": 3267.32,
+        "prefill_tok_s": 96.1,
+        "prompt_tokens": 314,
+        "request_id": 2,
+        "spec_rounds": 37,
+        "ttft_ms": 3277.12,
+        "vision_ane_ms": 0
+      },
+      "turn2": {
+        "finish_reason": "stop",
+        "content": "Thermal state: nominal; GPU frequency: 1217 MHz; SoC temp: 48.2 °C.\n\nKV cache for 262,144 tokens at 16,384 bytes/token: 4,096.0 MiB.",
+        "timings": {
+          "apc_cached_tokens": 314,
+          "completion_tokens": 118,
+          "decode_ms": 3842.43,
+          "decode_tok_s": 30.45,
+          "effective_reasoning_effort": 0.25,
+          "long_context_mode": "auto",
+          "mean_accepted_drafts": 2.189,
+          "mean_draft_depth": 3,
+          "ngram_rounds": 3,
+          "phys_footprint_mb": 2834.7,
+          "prefill_ms": 4105.07,
+          "prefill_tok_s": 116.44,
+          "prompt_tokens": 478,
+          "request_id": 3,
+          "spec_rounds": 37,
+          "ttft_ms": 4118.39,
+          "vision_ane_ms": 0
+        }
+      }
+    },
+    "probe3_math_reasoning": {
+      "finish_reason": "stop",
+      "reasoning": "The user wants calculation. Prefill: 9640 tokens / 482 tokens/s. 482*20 = 9640 exactly? 480*20=9600, plus 2*20=40 total 9640. Yes 20 s. Decode: 220/55 = 4 s exactly (55*4=220). Total 24 s. Need answer exact number of seconds. Just final concise.",
+      "content": "24 seconds",
+      "timings": {
+        "apc_cached_tokens": 0,
+        "completion_tokens": 99,
+        "decode_ms": 3573.3,
+        "decode_tok_s": 27.43,
+        "effective_reasoning_effort": 0.25,
+        "long_context_mode": "auto",
+        "mean_accepted_drafts": 2.333,
+        "mean_draft_depth": 3,
+        "ngram_rounds": 2,
+        "phys_footprint_mb": 2835.4,
+        "prefill_ms": 1519.36,
+        "prefill_tok_s": 40.15,
+        "prompt_tokens": 61,
+        "request_id": 4,
+        "spec_rounds": 30,
+        "ttft_ms": 1519.37,
+        "vision_ane_ms": 0
+      }
+    },
+    "probe4_virtual_quest_20k_tool_call": {
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"error_code\":\"ERR-VAULT-4821\",\"host\":\"m3-max-node-07\",\"severity\":\"critical\"}",
+            "name": "create_incident_ticket"
+          },
+          "id": "call_38B0A61A",
+          "type": "function"
+        }
+      ],
+      "content": "",
+      "reasoning": "The user wants me to find the single CRITICAL ALERT entry and call create_incident_ticket with exact host, error_code, severity.\n\nFrom the log:\n[2026-11-29T18:42:11Z] CRITICAL ALERT host=m3-max-node-07 error_code=ERR-VAULT-4821 severity=critical action=open_ticket\n\nSo host=m3-max",
+      "timings": {
+        "apc_cached_tokens": 0,
+        "completion_tokens": 191,
+        "decode_ms": 6617.95,
+        "decode_tok_s": 28.71,
+        "effective_reasoning_effort": 0.25,
+        "long_context_mode": "auto",
+        "mean_accepted_drafts": 2.237,
+        "mean_draft_depth": 3,
+        "ngram_rounds": 34,
+        "phys_footprint_mb": 4587.9,
+        "prefill_ms": 117176.23,
+        "prefill_tok_s": 287.86,
+        "prompt_tokens": 33730,
+        "request_id": 5,
+        "spec_rounds": 59,
+        "ttft_ms": 117176.26,
+        "vision_ane_ms": 0
+      }
+    },
+    "live_after": {
+      "apc_cached_tokens": 478,
+      "drafter": "DFlash2-Q4-HMMA-SWA2048",
+      "elapsed_ms": 6618,
+      "generated_tokens": 191,
+      "host_swap_used_mb": 12615.3,
+      "last_timings": {
+        "apc_cached_tokens": 0,
+        "completion_tokens": 191,
+        "decode_ms": 6617.95,
+        "decode_tok_s": 28.71,
+        "effective_reasoning_effort": 0.25,
+        "long_context_mode": "auto",
+        "mean_accepted_drafts": 2.237,
+        "mean_draft_depth": 3,
+        "ngram_rounds": 34,
+        "phys_footprint_mb": 4587.9,
+        "prefill_ms": 117176.23,
+        "prefill_tok_s": 287.86,
+        "prompt_tokens": 33730,
+        "request_id": 5,
+        "spec_rounds": 59,
+        "ttft_ms": 117176.26,
+        "vision_ane_ms": 0
+      },
+      "live_tok_s": 28.7,
+      "max_context_tokens": 524288,
+      "peak_tok_s": 35.8,
+      "phys_footprint_mb": 4587.9,
+      "prompt_tokens": 33730,
+      "request_id": 5,
+      "runtime": "Pure-Swift-6.4-CoreAI-Turbo-V4.8-512K-DFlash2",
+      "state": "idle",
+      "ttft_ms": 117176.3
+    },
+    "footprint": [
+      "inkling2-coreai [64997]: 64-bit    Footprint: 4588 MB (16384 bytes per page)",
+      "Dirty  (Swapped)      Clean  Reclaimable    (Wired)    Regions    Category",
+      "3065 MB     135 MB        0 B       240 KB     791 MB        597    IOAccelerator (graphics)",
+      "1120 KB        0 B        0 B          0 B    1120 KB         24    IOAccelerator",
+      "phys_footprint: 4588 MB",
+      "phys_footprint_peak: 4775 MB"
+    ]
+  }
+}

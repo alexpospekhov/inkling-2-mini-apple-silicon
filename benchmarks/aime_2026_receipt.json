@@ -1,0 +1,21 @@
+{
+  "benchmark": "aime_2026",
+  "dataset_id": "MathArena/aime_2026",
+  "task_id": "MathArena/aime_2026",
+  "timestamp_utc": "2026-11-29T14:40:12Z",
+  "hardware": "MacBook Pro (Mac15,9), Apple M3 Max, 40-core GPU, 48 GB Unified Memory",
+  "runtime": "Swift 6.4 Bare-Metal Metal 4 (NVFP4/MXFP8 verbatim + Q8 dense + DFlash 2 Tree lossless, top-8)",
+  "total": 30,
+  "correct": 24,
+  "errors": 0,
+  "accuracy_pct": 80.0,
+  "reasoning_effort": 0.85,
+  "max_tokens": 16384,
+  "decode_tok_s_p10": 55.68,
+  "decode_tok_s_median": 63.83,
+  "decode_tok_s_p90": 72.01,
+  "decode_tok_s_mean": 64.81,
+  "mean_completion_tokens": 8167.5,
+  "total_wall_s": 3964.2,
+  "phys_footprint": "20 GB"
+}
