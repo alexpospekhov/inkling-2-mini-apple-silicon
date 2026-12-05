@@ -1,13 +1,17 @@
 cff-version: 1.2.0
 title: "Inkling-2-Mini for Apple Silicon: Pure Swift 6, mlx-swift, and Apple Core AI Runtimes"
-message: "If you use these runtimes, custom Metal kernels, weights, or hardware measurements in your work, please cite this repository or the corresponding Hugging Face DOI."
+message: "If you use these runtimes, custom Metal kernels, weights, or hardware measurements in your work, please cite this software release or the corresponding Hugging Face weight DOI."
 type: software
 authors:
   - given-names: Alex
     family-names: Pospekhov
 repository-code: "https://github.com/alexpospekhov/inkling-2-mini-apple-silicon"
 url: "https://huggingface.co/collections/alexpospekhov/inkling-2-mini-for-apple-silicon-6b0c0d29294d30cac49efa8d"
+doi: "10.5281/zenodo.24875148"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24875148"
+    description: "GitHub source code release v1.0.0 archived on Zenodo"
   - type: doi
     value: "10.57967/hf/12189"
     description: "Pure Apple Core AI weights (M3 Max h15c, macOS 27.3+)"
