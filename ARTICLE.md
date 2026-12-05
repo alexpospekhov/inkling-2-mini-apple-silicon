@@ -161,8 +161,10 @@ hf download alexpospekhov/Inkling-2-Mini-Apple-Silicon-CoreAI --local-dir ./inkl
 hf download alexpospekhov/Inkling-2-Mini-Apple-Silicon-MLX --local-dir ./inkling-mlx
 hf download incoai/Inkling-2-Mini-DFlash2 --local-dir ./dflash2
 (cd inkling-mlx && shasum -a 256 -c SHA256SUMS)
-# For Dynamic Top-P (76.3 tok/s mean, lossy), append: --moe-dyn-p 0.85 --moe-min-k 4
-# To skip the DFlash 2 download, replace --dflash2/--tree flags with: --dspark ../inkling-mlx/dspark_q4.safetensors
+# For Dynamic Top-P (76.3 tok/s mean, lossy), append:
+#   --moe-dyn-p 0.85 --moe-min-k 4
+# To skip DFlash 2, replace --dflash2/--tree flags with:
+#   --dspark ../inkling-mlx/dspark_q4.safetensors
 (cd SwiftRuntime && swift run -c release inkling2-apple serve \
   --model ../inkling-mlx --dflash2 ../dflash2/model.safetensors \
   --tree --tree-temp 3.0 --draft-depth 5 --quest-budget 256 \
