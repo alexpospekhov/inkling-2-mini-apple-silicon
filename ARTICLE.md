@@ -1,5 +1,9 @@
 # Running a 26.4B MoE on M3 Max: 68.8 tok/s & 83.3% AIME in Pure Apple Core AI
 
+<video src="https://huggingface.co/alexpospekhov/Inkling-2-Mini-Apple-Silicon-CoreAI/resolve/main/visuals/02_pure_coreai_v49_live_pi_vision.mp4" autoplay muted loop playsinline width="100%"></video>
+
+*Live recording on M3 Max 48 GB: Pure Apple Core AI running a local coding agent and Neural Engine vision with zero Python and under 3.4 GB dirty process RAM with Vision and agent context loaded.*
+
 I have been an Apple user since 2004 and involved in iOS development since the first iPad. Apple Silicon puts unified memory across CPU, GPU, and Neural Engine next to a fast NVMe SSD in one quiet laptop, while most local AI tooling still treats a Mac like a smaller Linux CUDA box running Python inference loops.
 
 Apple has been moving fast on AI-native development, and many engineers outside the Apple ecosystem still miss what changed in 2026. At [WWDC in June](https://developer.apple.com/videos/play/wwdc2026/324/), Apple opened up [Core AI](https://developer.apple.com/documentation/CoreAI) and shipped it publicly with macOS 27 in September: the same on-device inference framework behind Apple Intelligence, now available to third-party apps. Along with [PyTorch conversion](https://apple.github.io/coreai-torch), Xcode profiling, and custom Metal GPU kernels, developers can run both small vision models and large agentic LLMs locally inside native Mac and iOS apps.
@@ -11,10 +15,6 @@ Next, I wanted to test a large sparse language model. Apple's reference examples
 I shipped two open-source builds in the [Inkling-2-Mini Apple Silicon Collection](https://huggingface.co/collections/alexpospekhov/inkling-2-mini-for-apple-silicon-6b0c0d29294d30cac49efa8d), with full Swift 6 source in the [GitHub repository](https://github.com/alexpospekhov/inkling-2-mini-apple-silicon), each serving a different goal. The **[Pure Apple Core AI build](https://huggingface.co/alexpospekhov/Inkling-2-Mini-Apple-Silicon-CoreAI)** (M3 Max, macOS 27.3 Beta 2+) uses zero external ML frameworks so weights map straight from SSD at 2.4 GB dirty RAM. The **[Universal Swift 6 + mlx-swift build](https://huggingface.co/alexpospekhov/Inkling-2-Mini-Apple-Silicon-MLX)** targets any 32 GB+ Apple Silicon Mac on macOS 15+, pairing [ml-explore/mlx-swift](https://github.com/ml-explore/mlx-swift) with 43 custom Metal kernels to reach 768K sparse context.
 
 On full Hugging Face benchmark splits in strict lossless top-8 mode, Pure Core AI scored **83.3% (25/30)** on MathArena AIME 2026 at 63.4 tok/s median while holding 2.7 to 2.9 GB dirty process RAM, with weights clean-mapped from SSD, over 66 minutes and 237,546 tokens. The universal Swift 6 build scored **80.0% (24/30)** on AIME 2026 and **95.6% (1,261/1,319)** on GSM8K at 82.4 tok/s median.
-
-<video src="https://huggingface.co/alexpospekhov/Inkling-2-Mini-Apple-Silicon-CoreAI/resolve/main/visuals/02_pure_coreai_v49_live_pi_vision.mp4" autoplay muted loop playsinline width="100%"></video>
-
-*Live recording on M3 Max 48 GB: Pure Apple Core AI running a local coding agent and Neural Engine vision with zero Python and under 3.4 GB dirty process RAM with Vision and agent context loaded.*
 
 | Runtime path | Decode (tok/s) | Dirty RAM (GB) | Max context |
 | --- | ---: | ---: | ---: |
