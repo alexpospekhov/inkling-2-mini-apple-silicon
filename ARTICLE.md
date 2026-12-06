@@ -1,12 +1,12 @@
-# Running a 26.4B MoE on M3 Max: 68.8 tok/s & 83.3% AIME in Pure Apple Core AI
+# Running Inkling-2-Mini on Mac: 68.8 tok/s & 83.3% AIME in Pure Apple Core AI
 
 <video src="https://huggingface.co/alexpospekhov/Inkling-2-Mini-Apple-Silicon-CoreAI/resolve/main/visuals/02_pure_coreai_v49_live_pi_vision.mp4" autoplay muted loop playsinline width="100%"></video>
 
-*Live recording on M3 Max 48 GB: Pure Apple Core AI running a local coding agent and Neural Engine vision with zero Python and under 3.4 GB dirty process RAM with Vision and agent context loaded.*
+*Live recording on M3 Max 48 GB: Pure Apple Core AI running the Pi coding agent and Neural Engine vision with zero Python and under 3.4 GB dirty RAM.*
 
 I have been an Apple user since 2004 and involved in iOS development since the first iPad. Apple Silicon puts unified memory across CPU, GPU, and Neural Engine next to a fast NVMe SSD in one quiet laptop, while most local AI tooling still treats a Mac like a smaller Linux CUDA box running Python inference loops.
 
-Apple has been moving fast on AI-native development, and many engineers outside the Apple ecosystem still miss what changed in 2026. At [WWDC in June](https://developer.apple.com/videos/play/wwdc2026/324/), Apple opened up [Core AI](https://developer.apple.com/documentation/CoreAI) and shipped it publicly with macOS 27 in September: the same on-device inference framework behind Apple Intelligence, now available to third-party apps. Along with [PyTorch conversion](https://apple.github.io/coreai-torch), Xcode profiling, and custom Metal GPU kernels, developers can run both small vision models and large agentic LLMs locally inside native Mac and iOS apps.
+Many engineers outside the Apple ecosystem still miss what changed in 2026. At [WWDC in June](https://developer.apple.com/videos/play/wwdc2026/324/), Apple opened up [Core AI](https://developer.apple.com/documentation/CoreAI) (its successor to Core ML) and shipped it publicly with macOS 27 in September: the same on-device inference framework behind Apple Intelligence, now available to third-party apps. Along with [coreai-torch](https://apple.github.io/coreai-torch) PyTorch conversion, Xcode profiling, and custom Metal GPU kernels, developers can run both small vision models and large agentic LLMs locally inside native Mac and iOS apps.
 
 Before this project, I ported NVIDIA PhysicsNeMo and Earth-2 aerodynamics and weather models to Apple Silicon in [coreml-physicsnemo](https://github.com/alexpospekhov/coreml-physicsnemo). That port proved two things: custom Metal kernels inside Core AI graphs can replace unsupported CUDA ops without losing accuracy, and Apple's Neural Engine handles static dense models well while large dynamic workloads belong on the GPU under unified-memory limits.
 
@@ -28,9 +28,9 @@ On full Hugging Face benchmark splits in strict lossless top-8 mode, Pure Core A
 
 In both builds, all 128 experts across all 24 layers stay untouched in their original NVFP4 weights on layers 0 to 19 and MXFP8 weights on layers 20 to 23. Dense projections for embeddings, attention, and the output head are quantized from BF16 to symmetric Q8 with group size 64 at KL 0.0027 versus BF16. The Vision ViT runs in Core AI LUT8 on the Neural Engine, and the separate [DFlash 2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2) speculative drafter runs in Q4 without altering the target model's output distribution.
 
-## Apple Core AI in practice
+## Running Inkling-2-Mini in Apple Core AI on macOS 27.3
 
-When you run Inkling-2-Mini in Python with mlx-vlm, macOS reports roughly 21 GB of dirty process memory in footprint (around 20 GB of wired GPU memory for weights and buffers). On a 128 to 512 GB Mac Studio that barely registers, while on a 36 to 48 GB MacBook running everyday apps it forces macOS to swap dirty memory to disk. Llama.cpp uses memory mapping by default on macOS, though it does not run Core AI bundles or native NVFP4/MXFP8 weights without re-quantizing to GGUF.
+When you run Inkling-2-Mini in Python with mlx-vlm, macOS reports roughly 21 GB of dirty process memory in footprint (around 20 GB of wired GPU memory for weights and buffers). On a 128 to 512 GB Mac Studio that barely registers, while on a 36 to 48 GB MacBook running everyday apps it forces macOS to swap dirty memory to disk. Ollama, LM Studio, and llama.cpp use memory mapping by default on macOS, though they do not run Core AI bundles or native NVFP4/MXFP8 weights without re-quantizing to GGUF.
 
 Apple Core AI on macOS 27.3 maps compiled read-only model bundles straight from NVMe as clean file-backed OS pages. My Pure Core AI server holds **2.4 to 2.9 GB** of dirty process RAM while the 18.6 GB of LLM weights (19.7 GB total with drafter and vision) sit in clean memory-mapped pages. Active GPU execution still touches roughly 25 GB of graphics working set, and the difference is reclaimability: unlike mlx-vlm's 21 GB of dirty memory, macOS can drop those 18.6 GB of clean weight pages under pressure and re-read them from NVMe without writing to swap. Under 15.4 GB of host swap pressure, the server process itself saw 627 to 1,147 MB swapped while holding 66 to 69 tok/s.
 
@@ -138,9 +138,9 @@ The first row in that table does not mean the Neural Engine is useless for LLM w
 
 The same split holds inside Inkling-2-Mini: Apple's 16-core ANE works best on dense, compute-heavy sub-networks under 1B parameters running outside the token decode loop. Moving the Vision ViT encoder onto ANE LUT8 ran a single 320x320 crop in **18.5 ms** (35.9 ms at 480x320) with zero GPU RAM, while full multi-tile photos and charts took **177 to 181 ms**. Multimodal prefix caching eliminated Vision re-encoding on follow-up turns about the same image, cutting time-to-first-token by **47.8x** with **0.0 ms** Vision cost and up to **86.1 tok/s** decode. Headless CLI binaries on macOS 27 hit background ANE entitlement gate 179282606 and automatically fall back to Core ML ANE, whereas running an autoregressive drafter on ANE concurrently with GPU decode backfired because both engines share the same memory fabric and cut GPU bandwidth by 13.4%.
 
-## Try it yourself, methodology, and references
+## How to run Inkling-2-Mini on Mac (Core AI and mlx-swift)
 
-Both weight repositories and all Swift 6 source are Apache-2.0. Reusable modules including the 86-line MetalFastIO NVMe DMA loader, custom NVFP4/MXFP8 kernels, ANE Vision LUT8 pipeline, and Quest KV8 Metal kernels are cataloged in [COMPONENTS.md](https://github.com/alexpospekhov/inkling-2-mini-apple-silicon/blob/main/COMPONENTS.md).
+Both weight repositories and all Swift 6 source are Apache-2.0. Memory sizing: 32 GB Macs run SwiftRuntime at short context, 48 GB Macs unlock 768K context and Pure Core AI, and 16 to 24 GB Macs need smaller 3-bit or 4-bit GGUF quants. Reusable modules including the 86-line MetalFastIO NVMe DMA loader, custom NVFP4/MXFP8 kernels, ANE Vision LUT8 pipeline, and Quest KV8 Metal kernels are cataloged in [COMPONENTS.md](https://github.com/alexpospekhov/inkling-2-mini-apple-silicon/blob/main/COMPONENTS.md).
 
 ```zsh
 git clone https://github.com/alexpospekhov/inkling-2-mini-apple-silicon.git
@@ -177,7 +177,7 @@ hf download incoai/Inkling-2-Mini-DFlash2 --local-dir ./dflash2
 
 All benchmarks ran on one 48 GB MacBook Pro M3 Max (16 CPU, 40 GPU, 16-core ANE) on macOS 27.3 Beta 2 and Beta 3, Xcode 27.3 Beta 2, and Swift 6.4.4. All weights come from the upstream [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) checkpoint and [incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2). Memory figures come from Apple's footprint tool across dirty, clean, wired, and swapped memory. Core AI startup takes 25 to 82 seconds from NVMe once specialization is cached, or 202 seconds after a macOS update clears the cache.
 
-On AIME 2026 at effort 0.85, greedy decoding, and a 16K cap, every miss on both runtimes hit the 16K cutoff before finishing, giving 25/25 and 24/24 exact accuracy among completed solutions. The 1-problem gap between 83.3% and 80.0% sits inside N=30 single-problem variance. GSM8K at effort 0.25 and max 1,024 tokens was run on SwiftRuntime only; multimodal MMMU-Pro was stopped after an 8-item smoke check and excluded from published evals. Full benchmark JSONL traces and JSON receipts live in the [benchmarks folder on GitHub](https://github.com/alexpospekhov/inkling-2-mini-apple-silicon/tree/main/benchmarks), and SHA-256 checksums live in both Hugging Face weight repositories.
+On AIME 2026 at effort 0.85, greedy decoding, and a 16K cap, every miss on both runtimes hit the 16K cutoff before finishing, giving 25/25 and 24/24 exact accuracy among completed solutions. The 1-problem gap between 83.3% and 80.0% sits inside N=30 single-problem variance. GSM8K at effort 0.25 and max 1,024 tokens was run on SwiftRuntime only; multimodal MMMU-Pro was stopped after an 8-item smoke check and excluded from published evals. Full benchmark JSONL traces and JSON receipts live in the [benchmarks folder on GitHub](https://github.com/alexpospekhov/inkling-2-mini-apple-silicon/tree/main/benchmarks), and SHA-256 checksums live in both Hugging Face weight repositories (DOIs: [10.57967/hf/12189](https://doi.org/10.57967/hf/12189) Core AI, [10.57967/hf/12190](https://doi.org/10.57967/hf/12190) MLX, [10.5281/zenodo.24875148](https://doi.org/10.5281/zenodo.24875148) v1.0.0 code).
 
 ### Research, open source, and Apple documentation
 
