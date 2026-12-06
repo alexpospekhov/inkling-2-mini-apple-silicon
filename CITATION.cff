@@ -5,6 +5,7 @@ type: software
 authors:
   - given-names: Alex
     family-names: Pospekhov
+    orcid: "https://orcid.org/0009-0006-0382-4576"
 repository-code: "https://github.com/alexpospekhov/inkling-2-mini-apple-silicon"
 url: "https://huggingface.co/collections/alexpospekhov/inkling-2-mini-for-apple-silicon-6b0c0d29294d30cac49efa8d"
 doi: "10.5281/zenodo.24875148"
