@@ -14,7 +14,7 @@ Next, I wanted to test a large sparse language model. Apple's reference examples
 
 I shipped two open-source builds in the [Inkling-2-Mini Apple Silicon Collection](https://huggingface.co/collections/alexpospekhov/inkling-2-mini-for-apple-silicon-6b0c0d29294d30cac49efa8d), with full Swift 6 source in the [GitHub repository](https://github.com/alexpospekhov/inkling-2-mini-apple-silicon), each serving a different goal. The **[Pure Apple Core AI build](https://huggingface.co/alexpospekhov/Inkling-2-Mini-Apple-Silicon-CoreAI)** (M3 Max, macOS 27.3 Beta 2+) uses zero external ML frameworks so weights map straight from SSD at 2.4 GB dirty RAM. The **[Universal Swift 6 + mlx-swift build](https://huggingface.co/alexpospekhov/Inkling-2-Mini-Apple-Silicon-MLX)** targets any 32 GB+ Apple Silicon Mac on macOS 15+, pairing [ml-explore/mlx-swift](https://github.com/ml-explore/mlx-swift) with 43 custom Metal kernels to reach 768K sparse context.
 
-On full Hugging Face benchmark splits in strict lossless top-8 mode, Pure Core AI scored **83.3% (25/30)** on MathArena AIME 2026 at 63.4 tok/s median while holding 2.7 to 2.9 GB dirty process RAM, with weights clean-mapped from SSD, over 66 minutes and 237,546 tokens. The universal Swift 6 build scored **80.0% (24/30)** on AIME 2026 and **95.6% (1,261/1,319)** on GSM8K at 82.4 tok/s median.
+On full Hugging Face benchmark splits in strict lossless top-8 mode, Pure Core AI scored **83.3% (25/30)** on [MathArena AIME 2026](https://huggingface.co/datasets/MathArena/aime_2026) at 63.4 tok/s median while holding 2.7 to 2.9 GB dirty process RAM, with weights clean-mapped from SSD, over 66 minutes and 237,546 tokens. The universal Swift 6 build scored **80.0% (24/30)** on AIME 2026 and **95.6% (1,261/1,319)** on [GSM8K](https://huggingface.co/datasets/openai/gsm8k) at 82.4 tok/s median.
 
 | Runtime path | Decode (tok/s) | Dirty RAM (GB) | Max context |
 | --- | ---: | ---: | ---: |
@@ -183,11 +183,11 @@ On AIME 2026 at effort 0.85, greedy decoding, and a 16K cap, every miss on both 
 
 On the engineering side, this work builds on Thinking Machines Lab's [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini), [DFlash 2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2), [ml-explore/mlx-swift](https://github.com/ml-explore/mlx-swift), [ml-explore/mlx-swift-lm](https://github.com/ml-explore/mlx-swift-lm), and [apple/coreai-models](https://github.com/apple/coreai-models), plus Apple's WWDC 2026 Sessions [324](https://developer.apple.com/videos/play/wwdc2026/324/), [325](https://developer.apple.com/videos/play/wwdc2026/325/), and [330](https://developer.apple.com/videos/play/wwdc2026/330/), and WWDC 2022 Session 10104 on Metal Fast Resource Loading. Five papers shaped core mechanisms:
 
-- **Quest** (Tang et al., [arXiv:2406.10774](https://arxiv.org/abs/2406.10774)) provided the 64-token query-aware page selection behind both the 768K prefill kernel and Virtual-Quest 205K in Pure Core AI.
-- **ReplaySSM** (Liou, Dao et al., [arXiv:2610.13778](https://arxiv.org/abs/2610.13778)) provided the O(1) input ring-buffer rollback for all 48 short-convolution states during speculative tree verification.
+- **Quest** (Tang et al., [arXiv:2406.10774](https://huggingface.co/papers/2406.10774)) provided the 64-token query-aware page selection behind both the 768K prefill kernel and Virtual-Quest 205K in Pure Core AI.
+- **ReplaySSM** (Liou, Dao et al., [arXiv:2610.13778](https://huggingface.co/papers/2610.13778)) provided the O(1) input ring-buffer rollback for all 48 short-convolution states during speculative tree verification.
 - **Hybrid Spark** (Ranjan & Venkitesh, [arXiv:2611.05611](https://arxiv.org/abs/2611.05611)) showed how to pair neural drafting with zero-cost n-gram lookup on repetitive edits.
 - **Integer-Exact Microscaling** (Kang et al., [arXiv:2611.00486](https://arxiv.org/abs/2611.00486)) showed why naive NVFP4 requantization drops accuracy and why dense projections carry disproportionate precision sensitivity.
-- **Attention Residuals** (Kimi Team, [arXiv:2603.15031](https://arxiv.org/abs/2603.15031)) showed why depth-wise attention residuals, routers, and loop controllers must stay in FP32.
+- **Attention Residuals** (Kimi Team, [arXiv:2603.15031](https://huggingface.co/papers/2603.15031)) showed why depth-wise attention residuals, routers, and loop controllers must stay in FP32.
 
 ## Looking ahead: architectures, everyday Macs, and what comes next
 
@@ -223,7 +223,7 @@ The same shift reaches scientific and engineering work long locked inside server
 1. Air-gapped automotive, aerospace, and drone teams running local CAD and CFD without uploading proprietary geometries to the cloud.
 2. Maritime, aviation, and field operators running offline weather models with zero connectivity.
 3. Native macOS and iPadOS developers embedding 3D, simulation, and reasoning models straight into Swift apps with no Python runtime.
-4. Universities and independent researchers reproducing physics surrogates (PhysicsNeMo), quantum simulation ([Qupertino](https://arxiv.org/abs/2609.19147)), and scientific Metal kernels ([Metal-Sci](https://arxiv.org/abs/2605.09708)) without renting H100 clusters.
+4. Universities and independent researchers reproducing physics surrogates (PhysicsNeMo), quantum simulation ([Qupertino](https://arxiv.org/abs/2609.19147)), and scientific Metal kernels ([Metal-Sci](https://huggingface.co/papers/2605.09708)) without renting H100 clusters.
 
 ### Closing note
 
